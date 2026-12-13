@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://cai6e50wotw8b"]
+
+[ext_resource type="Script" uid="uid://hyou11hkpkr8" path="res://scripts/obstacle.gd" id="1_7ukg5"]
+[ext_resource type="Texture2D" uid="uid://d3emvk0fiytla" path="res://assets/TREE godot.png" id="2_drdry"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_53gaf"]
+size = Vector2(40.5, 528)
+
+[node name="obstacle" type="Node2D" unique_id=741512390]
+script = ExtResource("1_7ukg5")
+
+[node name="Polygon2D" type="Polygon2D" parent="." unique_id=1617769048]
+visible = false
+position = Vector2(2, -27.847965)
+scale = Vector2(1, 2.423963)
+polygon = PackedVector2Array(-18, -215, -18, 2, 19, 2, 19, -215)
+
+[node name="Polygon2D2" type="Polygon2D" parent="." unique_id=1130218193]
+visible = false
+position = Vector2(5, 730)
+scale = Vector2(1, 2.423963)
+polygon = PackedVector2Array(-18, -215, -18, 2, 19, 2, 19, -215)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=659826331]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1205683076]
+position = Vector2(2.75, -286)
+shape = SubResource("RectangleShape2D_53gaf")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1907992375]
+position = Vector2(3, 470)
+shape = SubResource("RectangleShape2D_53gaf")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=849628144]
+position = Vector2(6.000001, 470.00003)
+scale = Vector2(0.5703125, 0.7037037)
+texture = ExtResource("2_drdry")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1871662505]
+position = Vector2(9.750002, -279.25003)
+scale = Vector2(0.58519346, 0.7612433)
+texture = ExtResource("2_drdry")
+flip_v = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

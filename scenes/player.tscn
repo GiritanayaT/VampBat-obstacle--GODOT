@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://no2s8etxdyl8"]
+
+[ext_resource type="Script" uid="uid://sf63uyn0k4h7" path="res://scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://dunf7b3o6xo4q" path="res://assets/Flyingnbat.png" id="2_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_53gaf"]
+size = Vector2(119, 98)
+
+[node name="Player" type="CharacterBody2D" unique_id=1110497741]
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=230269897]
+position = Vector2(-1.4999962, 10.000002)
+scale = Vector2(0.31835938, 0.31640622)
+texture = ExtResource("2_g2els")
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1690442010]
+position = Vector2(-3.5, 8)
+shape = SubResource("RectangleShape2D_53gaf")
